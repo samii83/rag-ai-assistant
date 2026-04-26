@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="navbar-title">🤖 RAG Assistant</div>
+        <div class="navbar-center">
+            <div class="file-name-display" id="fileNameDisplay">No PDF loaded</div>
+            <div class="model-display" id="modelDisplay">Mode: Ollama (phi3)</div>
+            <div class="ollama-status" id="ollamaStatus" title="Checking Ollama status...">
+                <span class="status-dot" id="ollamaStatusDot"></span>
+                <span class="status-text">Ollama</span>
+            </div>
+        </div>
+        <div class="navbar-right">
+            <button class="settings-btn" id="settingsBtn" title="Settings">⚙️</button>
+            <button class="upload-btn" id="uploadBtnNav">📎 Upload PDF</button>
+            <input type="file" id="fileInput" class="upload-input" accept=".pdf">
+        </div>
+    </div>
+
+    <!-- CHAT CONTAINER -->
+    <div class="chat-container" id="chatContainer">
+        <div class="empty-state">
+            <div class="empty-state-icon">💬</div>
+            <div class="empty-state-text">Upload a PDF and start asking questions</div>
+        </div>
+    </div>
+
+    <!-- INPUT FOOTER -->
+    <div class="input-footer">
+        <div class="input-container">
+            <div class="input-wrapper">
+                <textarea id="messageInput" placeholder="Ask a question about your PDF..." disabled></textarea>
+            </div>
+            <button class="send-btn" id="sendBtn" disabled>Send</button>
+        </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div class="settings-modal" id="settingsModal">
+        <div class="settings-content">
+            <div class="settings-header">
+                <div class="settings-title">⚙️ Settings</div>
+                <button class="settings-close" id="settingsClose">&times;</button>
+            </div>
+            <div class="settings-body">
+                <!-- Model Information Section -->
+                <div class="settings-section">
+                    <div class="section-title">📊 Model Information</div>
+                    <div class="model-info-item">
+                        <span class="model-label">Embedding Model</span>
+                        <span class="model-value">all-MiniLM-L6-v2</span>
+                    </div>
+                    <div class="model-info-item">
+                        <span class="model-label">Answer Model</span>
+                        <span class="model-value">Retrieval-based (no LLM)</span>
+                    </div>
+                </div>
+
+                <!-- Model Selection Section -->
+                <div class="settings-section">
+                    <div class="section-title">🔧 Model Selection</div>
+
+                    <div class="model-selector-group">
+                        <label class="selector-label" for="embeddingModelSelect">Embedding Model</label>
+                        <div class="selector-description">
+                            Used to understand document meaning and create searchable representations.
+                        </div>
+                        <select class="settings-select" id="embeddingModelSelect">
+                            <option value="all-MiniLM-L6-v2" selected>all-MiniLM-L6-v2</option>
+                        </select>
+                    </div>
+
+                    <div class="model-selector-group">
+                        <label class="selector-label" for="answerModelSelect">Answer Mode</label>
+                        <div class="selector-description" id="answerModelDesc">
+                            Ollama → slower, better answers
+                        </div>
+                        <select class="settings-select" id="answerModelSelect">
+                            <option value="retrieval">Retrieval Only</option>
+                            <option value="llm" selected>Ollama (LLM)</option>
+                        </select>
+                    </div>
+
+                    <div class="model-selector-group" id="ollamaModelGroup">
+                        <label class="selector-label" for="ollamaModelSelect">Ollama Model</label>
+                        <div class="selector-description">
+                            Select which local model to use for generation.
+                        </div>
+                        <select class="settings-select" id="ollamaModelSelect">
+                            <option value="phi3" selected>phi3</option>
+                            <option value="mistral">mistral</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast"></div>
+
+    <script src="settings.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
